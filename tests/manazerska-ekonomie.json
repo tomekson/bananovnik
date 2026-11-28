@@ -2126,7 +2126,7 @@
       "info": "Pojem: Indiferenční analýza je ordinalistický přístup k chování spotřebitele. Užitek neměří, stačí, když spotřebitel umí kombinace statků seřadit.\nAnalýza stojí na těchto nezbytných předpokladech: spotřebitel maximalizuje užitek, vybírá mezi druhy zboží, sestaví preferenční stupnici, zná ceny a platí zákon klesajícího mezního užitku. Bez nich by nešlo sestrojit indiferenční křivky ani najít optimum.\nMaximalizace užitku: spotřebitel se snaží maximalizovat užitek. Hledá proto nejvýše položenou indiferenční křivku, na kterou mu stačí důchod.\nVýběr mezi druhy zboží: spotřebitel si může vybírat mezi různými druhy zboží. Statky jsou pro něj ve spotřebě do určité míry zaměnitelné.\nPreferenční stupnice: spotřebitel umí seřadit kombinace statků od nejlepší po nejhorší. Pozná i kombinace, které jsou stejně dobré, a z nich vznikají indiferenční křivky.\nZnalost cen: spotřebitel zná ceny nakupovaných statků. Bez nich by nešlo sestrojit rozpočtovou přímku (kombinace, které si koupí za svůj důchod).\nZákon klesajícího mezního užitku: čím víc borůvek člověk snědl, tím ochotněji je vymění za jahody. Proto je indiferenční křivka prohnutá k počátku (konvexní).\nMěřitelnost užitku mezi předpoklady nepatří. Předpokládá ji opačný, kardinalistický přístup. Ordinalisté říkají, že spotřebitel ví, co má raději, ale ne o kolik."
     },
     {
-      "q": "Mezní náklady na výrobní faktor práce v prostředí nedokonalé konkurence na trhu výrobních faktorů: (5 b)",
+      "q": "Mezní náklady na výrobní faktor práce v prostředí nedokonalé konkurence na trhu výrobních faktorů:",
       "opts": [
         "rostoucí, přičemž rostou stejným tempem jako průměrné náklady na výrobní faktor práce",
         "průběh vyjadřuje skutečnost, že zvýšení pořízení dodatečné jednotky zvyšuje i cenu všech dříve pořízených jednotek",
@@ -2206,7 +2206,7 @@
       "info": "Pojem: MRP_F (příjem z mezního produktu faktoru) je příjem z prodeje produkce, kterou přinese poslední najatá jednotka faktoru. Platí MRP_F = MP_F · MR, kde MP_F je mezní fyzický produkt a MR mezní příjem.\nV nedokonalé konkurenci na trhu statku má příjem z mezního fyzického produktu tři vlastnosti. Je určen mezním fyzickým produktem a cenou statku. Je klesající. A klesá rychleji než v dokonalé konkurenci.\nUrčení mezním fyzickým produktem a cenou: MR v nedokonalé konkurenci vychází z ceny statku, která s produkcí klesá. MRP_F tedy závisí na mezních veličinách a ceně. Celkový produkt a průměrná cena ho neurčují.\nKlesající průběh: mezní fyzický produkt s každou další jednotkou faktoru klesá. Firma navíc při větší produkci musí zlevnit, takže MR je nižší než cena a s produkcí klesá.\nTempo poklesu: v dokonalé konkurenci je cena konstantní a MR = P. MRP_F tam klesá jen kvůli klesajícímu MP_F. V nedokonalé konkurenci klesá i MR, a to při lineární poptávce dvakrát rychleji než cena. MRP_F proto klesá rychleji, ne stejným tempem.\nRozpor: Primát uvádí jako správné jen „je určen mezním fyzickým produktem a cenou statku“ a „je klesající“, za ně ale byly 3,33 z 5 bodů, tedy 2/3. Třetí správná je proto nejspíš „klesá dvakrát rychleji než v situaci dokonalé konkurence“, protože podle videolearningu klesá MR dvakrát rychleji než cena. Učebnice u MRP píše jen rychleji, proto bez záruky."
     },
     {
-      "q": "Ekonomický zisk je: (5 b)",
+      "q": "Ekonomický zisk je:",
       "opts": [
         "je ovlivněn náklady obětované příležitosti",
         "v dlouhém období je při migraci výrobců nulový",
@@ -2246,7 +2246,7 @@
       ]
     },
     {
-      "q": "Morální hazard označuje situaci: (5 b)",
+      "q": "Morální hazard označuje situaci:",
       "opts": [
         "jako je např. situace \"too big to fail\", kdy systémové významné instituce přijímají větší rizika s vědomím, že se jim dostane finanční pomoci ze strany státu v případě potíží",
         "lépe informovaný subjekt snižuje užitek jiného subjektu",

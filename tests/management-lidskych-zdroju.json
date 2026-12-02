@@ -2561,7 +2561,7 @@
       "info": "Pojem: Transakční odměny jsou odměny vyjádřitelné v penězích. Jejich souhrn tvoří celkovou hmotnou odměnu.\nPatří sem základní mzda či plat, finanční odměna zásluhová a různé benefity neboli zaměstnanecké výhody. Zahrnují tedy všechny odměny hmotné povahy.\nPeněžní odměna je důležitý důvod, proč pracovník v organizaci pracuje. Její motivační účinek je ale krátkodobý, protože si pracovník na výši zvykne.\nVztahovými odměnami nazývají skripta relační odměny. Ty mají nepeněžní formu a cílí na vnitřní potřeby, jako je uznání či osobní růst.\nHmotné odměny se kombinují s nehmotnými ve správném poměru. Moderní odměňování přesouvá pozornost od hmotných odměn k nehmotným."
     },
     {
-      "q": "Typy pracovní motivace zahrnují:  (2/4 bodů) (bez záruky)",
+      "q": "Typy pracovní motivace zahrnují:",
       "opts": [
         "Vnitřní a vnější motivaci",
         "Motivaci smyslem a posláním práce",
@@ -2570,9 +2570,10 @@
         "Interpersonální a intrapersonální motivaci"
       ],
       "correct": [
-        0
+        0,
+        1
       ],
-      "info": "Pojem: Typy pracovní motivace popisují, odkud pracovník bere chuť podávat výkon. Skripta Urbancové a Depoo je podle Stýbla dělí do pěti skupin.\nVnitřní motivace vychází ze zájmů pracovníka: práce ho baví, přináší mu radost, odpovědnost nebo možnost rozvíjet se. Vnější motivace stojí na odměně, tedy na stimulech zvenčí, například mzdě nebo benefitech.\nDalší tři typy jsou motivace osobní pověstí či odbornou reputací (prestiž pozice a firmy), motivace výzvou (řešení problémů, překonávání překážek) a motivace smyslem a posláním práce. Ta cílí na víru ve smysl práce a opírá se o trvalé osobní hodnoty, často spojené s morálkou a etikou.\nStimulace není typ motivace, ale vnější působení na motivaci. Horizontální a vertikální ani interpersonální a intrapersonální motivaci skripta mezi typy neuvádějí.\nRozpor: Podle testu je správně jen vnitřní a vnější motivace a autorka testu za to dostala 2/4 bodů. Podle učebnice patří mezi typy i motivace smyslem a posláním práce a student, který ji označil navíc, hlásí 4/4 body."
+      "info": "Pojem: Typy pracovní motivace popisují, odkud pracovník bere chuť podávat výkon. Skripta Urbancové a Depoo je podle Stýbla dělí do pěti skupin.\nVnitřní motivace vychází ze zájmů pracovníka: práce ho baví, přináší mu radost, odpovědnost nebo možnost rozvíjet se. Vnější motivace stojí na odměně, tedy na stimulech zvenčí, například mzdě nebo benefitech.\nDalší tři typy jsou motivace osobní pověstí či odbornou reputací (prestiž pozice a firmy), motivace výzvou (řešení problémů, překonávání překážek) a motivace smyslem a posláním práce. Ta cílí na víru ve smysl práce a opírá se o trvalé osobní hodnoty, často spojené s morálkou a etikou.\nStimulace není typ motivace, ale vnější působení na motivaci. Horizontální a vertikální ani interpersonální a intrapersonální motivaci skripta mezi typy neuvádějí.\nKe klíči: Primát uvádí jako správnou jen vnitřní a vnější motivaci, ale test za ni dává 2 ze 4 bodů. Skripta uvádějí „motivaci smyslem a posláním práce“ mezi pěti typy pracovní motivace (Urbancová, Depoo: Management lidských zdrojů, VŠEM 2023, s. 82-83). Podle komentáře na Primátu přinesla „motivace smyslem a posláním práce“ u zkoušky 7. 6. 2026 zisk 4 bodů."
     },
     {
       "q": "Vývojové etapy personální práce zahrnují:",

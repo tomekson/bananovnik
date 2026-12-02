@@ -4812,7 +4812,8 @@ function infoHtml(q) {
   const orig = bank && q && q._orig ? bank[q._orig - 1] : null;
   const info = orig && orig.info;
   if (!info) return '';
-  const safe = String(info).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const safe = String(info).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
   const lines = safe.split(/\n+/).map(l => l.trim()).filter(Boolean);
   const LABELS = ['Pojem', 'Proč', 'Chyták', 'Rozpor', 'Kde to najdu'];
   const rows = lines.map(l => {
@@ -4892,7 +4893,7 @@ function toggleTheme() {
 }
 applyTheme(document.documentElement.dataset.theme || 'light');
 
-const APP_VERSION = '11.14';
+const APP_VERSION = '11.15';
 document.querySelectorAll('#app-version').forEach(el => el.textContent = APP_VERSION);
 loadRegistry();
 

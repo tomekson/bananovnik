@@ -1213,6 +1213,7 @@ a.dash-card { display: flex; align-items: center; gap: 14px; text-decoration: no
 .skola-split-main { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; cursor: pointer; }
 .skola-split-link { align-self: flex-start; margin: 4px 0 -6px 38px; }
 .skola-ev-link { display: inline-block; margin-top: 8px; padding: 6px 0; font-size: 13px; font-weight: 700; color: var(--primary); text-decoration: none; }
+.skola-ev-links { display: flex; flex-wrap: wrap; column-gap: 16px; }
 .skola-ev-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .skola-foot { font-size: 12px; color: var(--muted); line-height: 1.5; }
 .skola-foot a { color: var(--green); font-weight: 700; }
@@ -4005,17 +4006,22 @@ async function loadSkolaKatalog() {
 }
 
 // Řádek SIS ke konkrétní akci: stejný den začátku a podobný název, při shodě víc řádků ten se stejným časem.
+// SIS má u některých akcí dva řádky (jeden plný), proto ze shody bere ten s nejvíc volnými místy.
 function skolaSisFor(k, title, date, time) {
   const hits = k.sis.rows.filter(r => r.start?.date === date && skolaSame(r.name, title));
-  return hits.find(r => time && r.start?.time && String(time).startsWith(r.start.time)) || hits[0] || null;
+  const timed = hits.filter(r => time && r.start?.time && String(time).startsWith(r.start.time));
+  return (timed.length ? timed : hits).reduce((best, r) => !best || (r.capacity ?? -1) > (best.capacity ?? -1) ? r : best, null);
 }
+// Odkaz na seznam akcí k přihlášení v SIS, stejný jako v Šimpoliši. Přímý odkaz ListSignIn ne: GET rovnou přihlásí.
+const SKOLA_SIS_SIGNUP = 'https://sis.vsem.cz/sfsis/cs_CZ/EventsCalendarSigning/saveParametersToSess/type/signable/user/';
 
 // Ruční akce doplní o termín přihlášení a volná místa ze SIS, k nim přidá akce z harmonogramu
 // s přihlášením v SIS, které v ručním seznamu nejsou. Ruční poznámky mají přednost.
 function skolaMerge(d, k) {
   const fromSis = (a, r) => {
     if (!r) return a;
-    const out = { ...a };
+    const out = { ...a, sis: true };
+    if (r.signinFrom?.date) out.signupFrom = r.signinFrom.date + (r.signinFrom.time ? ' ' + r.signinFrom.time : '');
     if (r.signinTo?.date) out.signupUntil = r.signinTo.date + (r.signinTo.time ? ' ' + r.signinTo.time : '');
     if (Number.isFinite(r.capacity)) out.free = r.capacity;
     if (!out.time && r.start?.time) out.time = r.start.time + (r.end?.date === r.start.date && r.end.time ? '–' + r.end.time : '');
@@ -4024,7 +4030,7 @@ function skolaMerge(d, k) {
   const akce = d.akce.map(a => fromSis(a, skolaSisFor(k, a.title, a.dates[0], a.time)));
   for (const h of k.harmo.rows) {
     if (!h.viaSis || !h.date || akce.some(a => a.dates.includes(h.date) && (skolaSame(a.title, h.title) || skolaSame(a.title, h.type + ' ' + h.title)))) continue;
-    const a = { title: `${h.type}: ${h.title}`, who: h.speaker || '', dates: [h.date], time: h.time || '', mode: h.online ? 'online' : 'osobně', url: 'https://www.vsem.cz/harmonogram-akci-vsem.html' };
+    const a = { sis: true, title: `${h.type}: ${h.title}`, who: h.speaker || '', dates: [h.date], time: h.time || '', mode: h.online ? 'online' : 'osobně', url: 'https://www.vsem.cz/harmonogram-akci-vsem.html' };
     akce.push(fromSis(a, skolaSisFor(k, h.title, h.date, h.time)));
   }
   // praktické aplikace (PA) jsou jen v SIS: termíny a vyučující z popisu, způsob výuky popis neuvádí
@@ -4083,10 +4089,16 @@ function renderSkola(d) {
   // akce, která už začala, se skryje: na vícedílné akce se dá jít jen en bloc
   const akce = d.akce.filter(a => skolaDays(a.dates[0]) >= 0).map(a => ({ ...a, next: a.dates[0] })).sort((x, y) => x.next.localeCompare(y.next) || (x.time || '').localeCompare(y.time || ''));
   document.getElementById('skola-akce-list').innerHTML = akce.map(a => {
-    let dl = '';
-    if (a.signupUntil) {
+    let dl = '', signupOpen = !!a.sis && !a.signupUntil; // akce z harmonogramu s přihlášením v SIS bez řádku SIS
+    const [fromDay, fromTime] = (a.signupFrom || '').split(' ');
+    const notYet = !!fromDay && skolaDays(fromDay) > 0;
+    if (a.signupUntil && notYet) {
+      // přihlašování ještě nezačalo: ukáže, odkdy jde přihlásit, odkaz do SIS zatím ne
+      dl = `<span class="skola-ev-dl">přihlašování od ${skolaDate(fromDay)}${fromTime ? ' ' + fromTime : ''} · ${skolaIn(skolaDays(fromDay))}</span>`;
+    } else if (a.signupUntil) {
       const [day, time] = a.signupUntil.split(' ');
       const left = skolaDays(day);
+      signupOpen = left >= 0 && !(Number.isFinite(a.free) && a.free <= 0);
       // plno (volná místa ze SIS): termín přihlášení už nic neřeší, jen tlumený štítek
       if (left >= 0 && Number.isFinite(a.free) && a.free <= 0) dl = '<span class="skola-ev-dl skola-ev-dl--full">plno</span>';
       else dl = left < 0 ? '<span class="skola-ev-dl skola-ev-dl--urgent">přihlašování skončilo</span>'
@@ -4103,7 +4115,7 @@ function renderSkola(d) {
       <div class="skola-ev-sub">${skolaDate(a.next)}${a.time ? ' · ' + skolaEsc(a.time) : ''}${a.who ? ' · ' + skolaEsc(a.who) : ''}</div>
       ${all}${dl ? '<div>' + dl + '</div>' : ''}
       ${a.note ? `<div class="skola-ev-sub">${skolaEsc(a.note)}</div>` : ''}
-      ${a.url ? `<a class="skola-ev-link" href="${skolaEsc(a.url)}" target="_blank" rel="noopener">Detail na vsem.cz ↗</a>` : ''}
+      ${a.sis && signupOpen || a.url ? `<div class="skola-ev-links">${a.sis && signupOpen ? `<a class="skola-ev-link" href="${SKOLA_SIS_SIGNUP}" target="_blank" rel="noopener">Přihlásit se v SIS ↗</a>` : ''}${a.url ? `<a class="skola-ev-link" href="${skolaEsc(a.url)}" target="_blank" rel="noopener">Detail na vsem.cz ↗</a>` : ''}</div>` : ''}
     </div>`;
   }).join('') || '<div class="dash-empty">Žádné nadcházející akce.</div>';
   if (skolaFetchedAt) skolaShowUpdated();
@@ -4908,7 +4920,7 @@ function toggleTheme() {
 }
 applyTheme(document.documentElement.dataset.theme || 'light');
 
-const APP_VERSION = '11.20';
+const APP_VERSION = '11.21';
 document.querySelectorAll('#app-version').forEach(el => el.textContent = APP_VERSION);
 loadRegistry();
 

@@ -157,7 +157,7 @@ h3.os { font:700 17px/1.2 var(--display); text-transform:uppercase; letter-spaci
 <li><strong>Hlídá akce, které si vybereš.</strong> Jakmile je možné se přihlásit, dá ti vědět.</li>
 <li><strong>Umí tě na akci přihlásit automaticky.</strong> Potřebuje k tomu spuštěný Chrome, počítač, který nespí, a povolený Trezor. Auto-přihlášení zapne spolu s hlídáním, vypnout si ho můžeš.</li>
 <li><strong>Upozorní tě na nové akce</strong> a na čas, kdy se otevře přihlášení. Akce, které tě nezajímají, schováš jedním kliknutím.</li>
-<li><strong>Osobní data nesdílí.</strong> Heslo a přihlášení do SIS neopustí tvůj počítač. Hlídané akce se přenesou jen na tvoje spárované počítače, a to zašifrované. Kolik Šimpolišů běží, se počítá jen podle náhodného čísla počítače.</li>
+<li><strong>Osobní údaje nesbírá.</strong> Heslo a přihlášení do SIS neopustí tvůj počítač.</li>
 </ul>
 <h2 id="instalace">Instalace <a class="anchor" href="#instalace" aria-label="Odkaz na sekci">#</a></h2>
 <p>Šimpoliš není v Chrome Web Store, instaluje se ze ZIPu.</p>
@@ -294,16 +294,10 @@ h3.os { font:700 17px/1.2 var(--display); text-transform:uppercase; letter-spaci
 <li><strong>Změnil jsi heslo do SIS?</strong> Trezor smaž a založ znovu.</li>
 </ul>
 <h2 id="co-simpolis-sdili">Co Šimpoliš sdílí <a class="anchor" href="#co-simpolis-sdili" aria-label="Odkaz na sekci">#</a></h2>
-<p>Šimpoliši různých uživatelů si předávají seznam akcí z webu školy a SISu.</p>
 <ul>
-<li><strong>Co odchází:</strong> názvy, popisy a termíny akcí, kdy se na ně dá přihlásit a jakou mají kapacitu. Stejné údaje vidí v SIS každý student.</li>
-<li><strong>Co nikdy neodchází:</strong> tvoje jméno, heslo, studijní číslo, trezor, akce, na které jsi přihlášený, ani akce, které hlídáš nebo které tě nezajímají.</li>
-<li><strong>Kam:</strong> do skriptu Google Apps Script na účtu autora Šimpoliše. Ten seznam uloží na Google Disk autora a zveřejní ho jako <a href="https://tomekson.github.io/simpolis-data/katalog.json" target="_blank" rel="noopener">veřejný katalog akcí</a>. Seznam od ostatních si Šimpoliš stahuje ze stejného skriptu.</li>
-<li><strong>Bez identifikace:</strong> Šimpoliš k seznamu nepřikládá tvůj Google účet ani přihlášení do SIS. Google jako provozovatel skriptu vidí jen tvou IP adresu, stejně jako u každé webové stránky.</li>
-<li><strong>Spárované počítače:</strong> když počítače spáruješ, hlídané a skryté akce a volba ranní zprávy jdou zašifrované klíčem z párovacího kódu do stejného skriptu. Skript ani autor Šimpoliše je bez kódu nepřečtou. Heslo do SIS ani Trezor se nepřenáší.</li>
-<li><strong>Kontrola nové verze:</strong> jednou za 6 hodin si Šimpoliš stáhne z webu návodu malý soubor s číslem nejnovější verze. Nic přitom neodesílá.</li>
-<li><strong>Počítadlo Šimpolišů:</strong> dokud běží Chrome, pošle Šimpoliš každých 15 minut do stejného skriptu náhodné číslo svého počítače. U spárovaných počítačů přidá otisk párovacího kódu, aby se počítaly jako jeden student. Vzniknou z toho jen tři počty: kolik Šimpolišů běží právě teď, kolik studentů ho za poslední měsíc používalo a kolik bylo celkem instalací.</li>
-<li><strong>Žádné sledování.</strong> Šimpoliš nesleduje, jak ho používáš.</li>
+<li><strong>Osobní údaje nesbírá.</strong> Tvoje jméno, heslo, studijní číslo ani Trezor nikam neposílá. Počet běžících Šimpolišů se počítá anonymně.</li>
+<li><strong>Sdílí jen veřejný seznam akcí.</strong> Posílá názvy, termíny a kapacity akcí, které v SIS vidí každý student. Díky tomu se o nové akci dozvíš dřív.</li>
+<li><strong>Spárované počítače si hlídané akce posílají zašifrované.</strong> Nikdo jiný je nepřečte.</li>
 </ul>
 <h2 id="jak-casto-se-vse-kontroluje">Jak často se vše kontroluje <a class="anchor" href="#jak-casto-se-vse-kontroluje" aria-label="Odkaz na sekci">#</a></h2>
 <p>Jen tak často, jak je potřeba:</p>

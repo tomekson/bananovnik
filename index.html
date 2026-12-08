@@ -1207,6 +1207,7 @@ a.dash-card { display: flex; align-items: center; gap: 14px; text-decoration: no
 .skola-ev-dl { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 7px; background: var(--green-bg); color: var(--green); }
 .skola-ev-dl--soon { background: var(--amber-bg); color: var(--amber); }
 .skola-ev-dl--urgent { background: var(--red-bg); color: var(--red); }
+.skola-ev-dl--full { background: color-mix(in srgb, var(--muted) 15%, transparent); color: var(--muted); }
 .skola-past { text-decoration: line-through; opacity: .6; }
 .skola-split { display: flex; flex-direction: column; align-items: stretch; cursor: default; }
 .skola-split-main { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; cursor: pointer; }
@@ -4073,12 +4074,13 @@ function renderSkola(d) {
     if (a.signupUntil) {
       const [day, time] = a.signupUntil.split(' ');
       const left = skolaDays(day);
-      dl = left < 0 ? '<span class="skola-ev-dl skola-ev-dl--urgent">přihlašování skončilo</span>'
+      // plno (volná místa ze SIS): termín přihlášení už nic neřeší, jen tlumený štítek
+      if (left >= 0 && Number.isFinite(a.free) && a.free <= 0) dl = '<span class="skola-ev-dl skola-ev-dl--full">plno</span>';
+      else dl = left < 0 ? '<span class="skola-ev-dl skola-ev-dl--urgent">přihlašování skončilo</span>'
         : `<span class="skola-ev-dl${left <= 3 ? ' skola-ev-dl--urgent' : left <= 7 ? ' skola-ev-dl--soon' : ''}">přihlásit do ${skolaDate(day)}${time ? ' ' + time : ''} · ${skolaIn(left)}</span>`;
       // volná místa ze SIS: jen dokud přihlašování běží
-      if (left >= 0 && Number.isFinite(a.free)) {
-        if (a.free <= 0) dl += ' <span class="skola-ev-dl skola-ev-dl--urgent">plno</span>';
-        else if (a.free <= 10) dl += ` <span class="skola-ev-dl skola-ev-dl--soon">${skolaPlural(a.free, 'zbývá', 'zbývají', 'zbývá')} ${a.free} ${skolaPlural(a.free, 'místo', 'místa', 'míst')}</span>`;
+      if (left >= 0 && Number.isFinite(a.free) && a.free > 0) {
+        if (a.free <= 10) dl += ` <span class="skola-ev-dl skola-ev-dl--soon">${skolaPlural(a.free, 'zbývá', 'zbývají', 'zbývá')} ${a.free} ${skolaPlural(a.free, 'místo', 'místa', 'míst')}</span>`;
       }
     }
     const all = a.dates.length > 1 ? `<div class="skola-ev-sub">Termíny: ${a.dates.map(x => `<span class="${skolaDays(x) < 0 ? 'skola-past' : ''}">${skolaDate(x)}</span>`).join(', ')}</div>` : '';
@@ -4893,7 +4895,7 @@ function toggleTheme() {
 }
 applyTheme(document.documentElement.dataset.theme || 'light');
 
-const APP_VERSION = '11.17';
+const APP_VERSION = '11.18';
 document.querySelectorAll('#app-version').forEach(el => el.textContent = APP_VERSION);
 loadRegistry();
 

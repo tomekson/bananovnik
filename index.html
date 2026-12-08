@@ -4045,7 +4045,14 @@ function skolaMerge(d, k) {
     const a = { title: r.name.replace(/\s*\(Bc\.\/Ing\.\)\s*$/, ''), who: who ? who[1].replace(/,$/, '') : '', dates, time: t ? `${t[1]}–${t[2]}` : '', note: 'Přihlášení je závazné s povinnou účastí.' };
     akce.push(fromSis(a, r));
   }
-  return { ...d, akce };
+  return { ...d, akce, stats: k.stats };
+}
+
+// Počty Šimpolišů z katalogu (anonymní ping, viz simpolis/ping.js). Malá čísla nic neříkají, proto od 5 studentů.
+function skolaCrowd(s) {
+  if (!s || !(s.students >= 5)) return '';
+  const used = ` Používá ho ${s.students} ${skolaPlural(s.students, 'student', 'studenti', 'studentů')}`;
+  return used + (s.installs > s.students ? `, celkem ${s.installs} ${skolaPlural(s.installs, 'instalace', 'instalace', 'instalací')}.` : '.');
 }
 
 let skolaFetchedAt = null;
@@ -4121,7 +4128,7 @@ function renderSkola(d) {
   if (skolaFetchedAt) skolaShowUpdated();
   else document.getElementById('skola-updated').textContent =
     'aktualizováno k ' + new Date(d.updated + 'T12:00:00').toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
-  document.getElementById('skola-foot').innerHTML = 'Přihlašování a odhlašování vždy ověř v SIS, platí to, co je tam. Doplněk <a href="' + BASE + 'simpolis/" target="_blank" rel="noopener">Šimpoliš</a> do prohlížeče Chrome ti dá vědět, jakmile se otevře nová akce, a umí tě i automaticky přihlásit.';
+  document.getElementById('skola-foot').innerHTML = 'Přihlašování a odhlašování vždy ověř v SIS, platí to, co je tam. Doplněk <a href="' + BASE + 'simpolis/" target="_blank" rel="noopener">Šimpoliš</a> do prohlížeče Chrome ti dá vědět, jakmile se otevře nová akce, a umí tě i automaticky přihlásit.' + skolaCrowd(d.stats);
 }
 
 function clearDashboardSearch() {
@@ -4920,7 +4927,7 @@ function toggleTheme() {
 }
 applyTheme(document.documentElement.dataset.theme || 'light');
 
-const APP_VERSION = '11.21';
+const APP_VERSION = '11.22';
 document.querySelectorAll('#app-version').forEach(el => el.textContent = APP_VERSION);
 loadRegistry();
 

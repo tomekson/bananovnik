@@ -4027,6 +4027,18 @@ function skolaMerge(d, k) {
     const a = { title: `${h.type}: ${h.title}`, who: h.speaker || '', dates: [h.date], time: h.time || '', mode: h.online ? 'online' : 'osobně', url: 'https://www.vsem.cz/harmonogram-akci-vsem.html' };
     akce.push(fromSis(a, skolaSisFor(k, h.title, h.date, h.time)));
   }
+  // praktické aplikace (PA) jsou jen v SIS: termíny a vyučující z popisu, způsob výuky popis neuvádí
+  for (const r of k.sis.rows) {
+    if (!/^PA /.test(r.name || '') || !r.start?.date) continue;
+    const desc = r.descrip || '';
+    const dates = [...new Set([...desc.matchAll(/(\d{2})\.(\d{2})\.(\d{4})/g)].map(m => `${m[3]}-${m[2]}-${m[1]}`))].sort();
+    if (!dates.length) dates.push(r.start.date);
+    if (akce.some(a => a.dates.includes(dates[0]) && skolaSame(a.title, r.name))) continue;
+    const t = desc.match(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/);
+    const who = desc.match(/(?:Vyučující|Lektor):\s*(.+?)\s+PŘIHLÁŠENÍ/);
+    const a = { title: r.name.replace(/\s*\(Bc\.\/Ing\.\)\s*$/, ''), who: who ? who[1].replace(/,$/, '') : '', dates, time: t ? `${t[1]}–${t[2]}` : '', note: 'Přihlášení je závazné s povinnou účastí.' };
+    akce.push(fromSis(a, r));
+  }
   return { ...d, akce };
 }
 
@@ -4086,7 +4098,7 @@ function renderSkola(d) {
     }
     const all = a.dates.length > 1 ? `<div class="skola-ev-sub">Termíny: ${a.dates.map(x => `<span class="${skolaDays(x) < 0 ? 'skola-past' : ''}">${skolaDate(x)}</span>`).join(', ')}</div>` : '';
     return `<div class="skola-ev">
-      <div class="skola-ev-top"><span class="skola-pill">${a.mode === 'online' ? '💻 online' : '📍 prezenčně'}</span><span class="skola-pill skola-pill--when">${skolaIn(skolaDays(a.next))}</span></div>
+      <div class="skola-ev-top">${a.mode ? `<span class="skola-pill">${a.mode === 'online' ? '💻 online' : '📍 prezenčně'}</span>` : '<span></span>'}<span class="skola-pill skola-pill--when">${skolaIn(skolaDays(a.next))}</span></div>
       <div class="skola-ev-title">${skolaEsc(a.title)}</div>
       <div class="skola-ev-sub">${skolaDate(a.next)}${a.time ? ' · ' + skolaEsc(a.time) : ''}${a.who ? ' · ' + skolaEsc(a.who) : ''}</div>
       ${all}${dl ? '<div>' + dl + '</div>' : ''}
@@ -4896,7 +4908,7 @@ function toggleTheme() {
 }
 applyTheme(document.documentElement.dataset.theme || 'light');
 
-const APP_VERSION = '11.19';
+const APP_VERSION = '11.20';
 document.querySelectorAll('#app-version').forEach(el => el.textContent = APP_VERSION);
 loadRegistry();
 

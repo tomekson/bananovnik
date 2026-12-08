@@ -1215,6 +1215,7 @@ a.dash-card { display: flex; align-items: center; gap: 14px; text-decoration: no
 .skola-ev-link { display: inline-block; margin-top: 8px; padding: 6px 0; font-size: 13px; font-weight: 700; color: var(--primary); text-decoration: none; }
 .skola-ev-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .skola-foot { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.skola-foot a { color: var(--green); font-weight: 700; }
 
 /* ── PŘEPÍNAČ DEN/NOC ────────────────────────────── */
 .theme-toggle {
@@ -4096,7 +4097,7 @@ function renderSkola(d) {
   if (skolaFetchedAt) skolaShowUpdated();
   else document.getElementById('skola-updated').textContent =
     'aktualizováno k ' + new Date(d.updated + 'T12:00:00').toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
-  document.getElementById('skola-foot').textContent = 'Přihlašování a odhlašování vždy ověř v SIS, platí to, co je tam.';
+  document.getElementById('skola-foot').innerHTML = 'Přihlašování a odhlašování vždy ověř v SIS, platí to, co je tam. Doplněk <a href="' + BASE + 'simpolis/" target="_blank" rel="noopener">Šimpoliš</a> do prohlížeče Chrome ti dá vědět, jakmile se otevře nová akce, a umí tě i automaticky přihlásit.';
 }
 
 function clearDashboardSearch() {
@@ -4895,7 +4896,7 @@ function toggleTheme() {
 }
 applyTheme(document.documentElement.dataset.theme || 'light');
 
-const APP_VERSION = '11.18';
+const APP_VERSION = '11.19';
 document.querySelectorAll('#app-version').forEach(el => el.textContent = APP_VERSION);
 loadRegistry();
 

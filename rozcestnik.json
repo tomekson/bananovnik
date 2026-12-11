@@ -57,27 +57,6 @@
  },
  "akce": [
   {
-   "title": "Advertising Night VŠEM | Christmas Edition",
-   "who": "Stromko, Matoušek, Abraham",
-   "dates": [
-    "2026-12-10"
-   ],
-   "time": "17:30–19:30",
-   "mode": "osobně",
-   "note": "Jde odevzdat esej nebo aplikační studii. Docházku zaregistruj studentským průkazem.",
-   "url": "https://www.vsem.cz/harmonogram-akci-vsem.html"
-  },
-  {
-   "title": "Seminář BPR (alternativní termín)",
-   "dates": [
-    "2026-12-10"
-   ],
-   "time": "15:00–16:00",
-   "mode": "online",
-   "note": "Stačí jeden termín.",
-   "signupUntil": "2026-12-09 23:59"
-  },
-  {
    "title": "Ateliér vlivu: Od influencerů k vlastnímu hlasu",
    "who": "Jakub Mařík",
    "dates": [

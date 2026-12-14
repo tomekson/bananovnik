@@ -2609,11 +2609,11 @@ function loadRegistry() {
   initSearch();
   renderDashboard();
   // 404.html redirect — obnovit správnou URL
-  const redir = sessionStorage.getItem('spa-redirect');
-  if (redir) {
-    sessionStorage.removeItem('spa-redirect');
-    history.replaceState({}, '', redir);
-  }
+  // Cesta jde v ?spa=, sessionStorage jen pro starší přesměrování (Chrome ho při předběžném načtení záložky ztrácí)
+  const spa = new URLSearchParams(location.search).get('spa');
+  const redir = (spa && spa.startsWith(BASE) ? spa : null) || sessionStorage.getItem('spa-redirect');
+  sessionStorage.removeItem('spa-redirect');
+  if (redir) history.replaceState({}, '', redir);
   // URL routing — test podle cesty
   const pathId = location.pathname.replace(BASE, '').replace(/\/$/, '');
   if (pathId === 'rozcestnik' || pathId === 'skola') { history.replaceState({ skola: true }, '', BASE + 'rozcestnik/'); openSkola(true); return; } // /skola/ = stará adresa
@@ -4927,7 +4927,7 @@ function toggleTheme() {
 }
 applyTheme(document.documentElement.dataset.theme || 'light');
 
-const APP_VERSION = '11.22';
+const APP_VERSION = '11.23';
 document.querySelectorAll('#app-version').forEach(el => el.textContent = APP_VERSION);
 loadRegistry();
 

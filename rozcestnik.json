@@ -45,6 +45,12 @@
    "note": "Známky, body a ECTS."
   },
   {
+   "label": "Dotazníky a ankety",
+   "icon": "📋",
+   "url": "https://sis.vsem.cz/sfsis/Inquiry",
+   "note": "Ukáže, jestli máš vyplnit nějaký dotazník nebo anketu."
+  },
+  {
    "label": "Termíny akcí",
    "icon": "🗓️",
    "url": "#skola-akce",

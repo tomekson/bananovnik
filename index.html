@@ -499,6 +499,8 @@ body.has-splash #screen-dashboard { opacity: 0; animation: none; }
 .open-set-eyebrow { font-size: 11.5px; font-weight: 600; color: var(--muted); }
 .open-set-name { font-size: 15px; font-weight: 700; letter-spacing: -.2px; line-height: 1.35; text-wrap: balance; color: var(--text); }
 .open-set audio { width: 100%; height: 40px; }
+.open-set-note { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.open-set-note b { color: var(--text); }
 .open-set-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
 .open-set-row .btn-sec { padding: 7px 10px; white-space: nowrap; font-size: 13px; border-radius: var(--r-sm, 9px); text-decoration: none; }
 .set-doc-body { color: var(--text); font-size: 15px; }
@@ -4636,6 +4638,7 @@ function renderOpenSets(sets) {
       <div class="open-set-eyebrow">Sada ${i + 1} · otázky ${[...s.q].sort((x, y) => x - y).join(', ')}${s.duration ? ' (' + Math.round(parseInt(s.duration, 10) + (parseInt(s.duration.split(':')[1], 10) || 0) / 60) + ' min)' : ''}</div>
       <div class="open-set-name">${escHtml(s.name)}</div>
       ${s.audio ? `<audio controls preload="none" src="${BASE + s.audio}" data-key="${escHtml(key)}" data-title="${escHtml('Sada ' + (i + 1) + ': ' + s.name)}"></audio>` : ''}
+      ${s.audio && s.audioNote ? `<p class="open-set-note"><b>Poznámka k audiu:</b> ${escHtml(s.audioNote)}</p>` : ''}
       <div class="open-set-row">
         ${s.worksheet ? `<a class="btn-sec open-set-ws" href="${mediaUrl(s.worksheet)}" target="_blank" rel="noopener" onclick="worksheetClick(event, ${i})">✍️ Pracovní list</a>` : ''}
         ${s.html ? `<button type="button" class="btn-sec" onclick="openSetDoc(${i})">Vypracované odpovědi</button>` : ''}
@@ -4927,7 +4930,7 @@ function toggleTheme() {
 }
 applyTheme(document.documentElement.dataset.theme || 'light');
 
-const APP_VERSION = '11.23';
+const APP_VERSION = '11.24';
 document.querySelectorAll('#app-version').forEach(el => el.textContent = APP_VERSION);
 loadRegistry();
 

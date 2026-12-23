@@ -254,6 +254,7 @@
       ],
       "audio": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-1.m4a",
       "duration": "14:51",
+      "audioNote": "U otázky 13 (funkce a role) a otázky 6 (činnosti) se charakteristiky nauč z PDF. Ve výčtu 10 znaků MLZ u otázky 18 chybí druhý znak, orientace na vnější faktory.",
       "html": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-1.htm",
       "pdf": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-1.pdf",
       "worksheet": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-1-pracovni-list.pdf"
@@ -268,6 +269,7 @@
       ],
       "audio": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-2.m4a",
       "duration": "17:46",
+      "audioNote": "Oba přístupy u otázky 10 míří na cíle organizace a efektivitu, mechanistický přímo, motivační přes potřeby pracovníků. Z motivujících míst zazní jen tailoring. U otázky 4 chybí shrnutí cílů personální strategie. Obojí se uč z PDF.",
       "html": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-2.htm",
       "pdf": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-2.pdf",
       "worksheet": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-2-pracovni-list.pdf"
@@ -283,6 +285,7 @@
       ],
       "audio": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-3.m4a",
       "duration": "17:39",
+      "audioNote": "Strukturu pohovoru u otázky 17 se nauč z PDF. Zkušební dobu podle § 35 odst. 4 zákoníku práce prodloužit lze, písemnou dohodou a do 4 měsíců, u vedoucích do 8.",
       "html": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-3.htm",
       "pdf": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-3.pdf",
       "worksheet": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-3-pracovni-list.pdf"
@@ -298,6 +301,7 @@
       ],
       "audio": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-4.m4a",
       "duration": "20:04",
+      "audioNote": "České příklady outplacementu (OKD, Liberty Ostrava) se nauč z PDF, v audiu nejsou. „Stimulace k rozvázání pracovního poměru“ není jiný název pro outplacement, videolearning 10 ji uvádí jako metodu snižování počtu pracovníků.",
       "html": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-4.htm",
       "pdf": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-4.pdf",
       "worksheet": "media/management-lidskych-zdroju/management-lidskych-zdroju-sada-4-pracovni-list.pdf"
@@ -1286,7 +1290,7 @@
         2,
         4
       ],
-      "info": "Pojem: Linioví manažeři jsou vedoucí, kteří přímo řídí pracovníky a odpovídají za výsledky svého útvaru. Podle harvardského modelu je management lidských zdrojů především jejich záležitost.\n**Praktická realizace personálních politik a postupů**: personální útvar politiku a přístupy iniciuje, ale manažeři ji musí správně realizovat. Proto je role liniových manažerů pro úspěšnou personální politiku klíčová.\n**Řízení a dosahování vysokého výkonu zaměstnanců**: řízení pracovního výkonu uskutečňují právě linioví manažeři. Mají zajistit motivující vedení a průběžnou zpětnou vazbu.\nHodnocení pracovního výkonu je jiná činnost než řízení výkonu. Jde o formalizovaný administrativní úkon v pravidelném intervalu, zpravidla jednou ročně, a provádějí ho personalisté nebo linioví manažeři.\n**Řízení výrobního procesu, aby organizace dosahovala co nejvyššího zisku**, uvedla jako úlohu liniových manažerů lektorka na přednášce 22. 11. 2026. Skripta ani slidy to výslovně neuvádějí."
+      "info": "Pojem: Linioví manažeři jsou vedoucí, kteří přímo řídí pracovníky a odpovídají za výsledky svého útvaru. Podle harvardského modelu je management lidských zdrojů především jejich záležitost.\n**Praktická realizace personálních politik a postupů**: personální útvar politiku a přístupy iniciuje, ale manažeři ji musí správně realizovat. Proto je role liniových manažerů pro úspěšnou personální politiku klíčová.\n**Řízení a dosahování vysokého výkonu zaměstnanců**: řízení pracovního výkonu uskutečňují právě linioví manažeři. Mají zajistit motivující vedení a průběžnou zpětnou vazbu.\n**Hodnocení výkonu zaměstnanců** je jiná činnost než řízení výkonu. Jde o formalizovaný administrativní úkon, zpravidla jednou ročně, a provádějí ho personalisté nebo linioví manažeři (Urbancová, Depoo 2023, s. 131). Více se ale váže na personální útvar, kdežto řízení pracovního výkonu vedou linioví manažeři (Urbancová, Depoo 2023, s. 126).\n**Řízení výrobního procesu, aby organizace dosahovala co nejvyššího zisku**, uvedla jako úlohu liniových manažerů lektorka na přednášce 22. 11. 2026. Skripta ani slidy to výslovně neuvádějí."
     },
     {
       "q": "Označte hlavní úkoly řízení lidských zdrojů z pohledu současné teorie a praxe:",
@@ -2385,7 +2389,7 @@
         3,
         4
       ],
-      "info": "Pojem: Psychologické testy jsou odborně připravené nástroje, které měří poznávací schopnosti, povahové vlastnosti a další psychické předpoklady uchazeče. Používají se při výběru jako jedna z metod, často spolu s pohovorem. Osobnostní dotazníky lze zadávat online a vyhodnocují se automaticky. Patří k psychodiagnostickým (diagnostickým) metodám.\nTesty schopností (inteligence) měří poznávací schopnosti, například logické myšlení. **Testy osobnosti** zjišťují povahové rysy, například extraverzi nebo neuroticismus. **Testy speciálních schopností a dovedností** ověřují předpoklady pro konkrétní činnost.\nPraktické zkoušky jsou jiná metoda: ověřují výkon na vzorcích chování, kdežto testy zjišťují příznaky.\nVýkonové testy kognitivních schopností je potřeba zadávat za kontrolovaných podmínek, nejlépe při první návštěvě uchazeče."
+      "info": "Pojem: Psychologické testy jsou odborně připravené nástroje, které měří poznávací schopnosti, povahové vlastnosti a další psychické předpoklady uchazeče. Používají se při výběru jako jedna z metod, často spolu s pohovorem. Osobnostní dotazníky lze zadávat online a vyhodnocují se automaticky. Patří k psychodiagnostickým (diagnostickým) metodám.\nTesty schopností (inteligence) měří poznávací schopnosti, například logické myšlení. **Testy osobnosti** zjišťují povahové rysy, například extraverzi nebo neuroticismus. **Testy speciálních schopností a dovedností** ověřují předpoklady pro konkrétní činnost.\nPraktické zkoušky jsou jiná metoda: ověřují výkon na vzorcích chování, kdežto testy zjišťují příznaky. **Testy znalostí** ověřují naučené znalosti a odborné návyky.\nVýkonové testy kognitivních schopností je potřeba zadávat za kontrolovaných podmínek, nejlépe při první návštěvě uchazeče.\nRozpor: Podle testu **testy znalostí** mezi psychologické testy nepatří a potvrdila to i lektorka na přednášce 22. 11. 2026. Videolearning 7 je řadí mezi testy pracovní způsobilosti, které se podle něj někdy označují také jako psychologické testy."
     },
     {
       "q": "Kolektivní smlouva:",
@@ -2654,7 +2658,7 @@
         3,
         4
       ],
-      "info": "Pojem: Předvýběr uchazečů je třídění uchazečů, které probíhá po shromáždění jejich žádostí a před vlastním výběrem. Vychází z informací, které o sobě poskytli sami uchazeči: ze žádosti o zaměstnání, životopisu, osobního dotazníku, motivačního dopisu a případně z referencí.\nPosuzují se dokumenty, s uchazečem se zatím nejedná osobně. Sleduje se hlavně, zda uchazeč splňuje kvalifikační a odborné požadavky místa. Kritéria se stanoví předem a musí odpovídat § 16 zákoníku práce.\nPředvýběr nestojí na začátku získávání. Získávání začíná identifikací potřeby pracovníka a analýzou pracovního místa a nábor končí předložením žádostí o zaměstnání.\nVýsledkem předvýběru jsou nejčastěji tři skupiny: uchazeči splňující kritéria, kandidáti na hranici přijatelnosti a nevhodní uchazeči. Po předvýběru následují vlastní metody výběru, například pohovor, testy nebo assessment centre.\nRozpor: Podle testu je pravdivé i tvrzení, že předvýběr dělí uchazeče do dvou skupin, na vhodné a nevhodné. Podle učebnice jsou výsledkem nejčastěji tři skupiny (Urbancová, Depoo 2023, s. 50)."
+      "info": "Pojem: Předvýběr uchazečů je třídění uchazečů, které probíhá po shromáždění jejich žádostí a před vlastním výběrem. Vychází z informací, které o sobě poskytli sami uchazeči: ze žádosti o zaměstnání, životopisu, osobního dotazníku, motivačního dopisu a případně z referencí.\nPosuzují se dokumenty, s uchazečem se zatím nejedná osobně. Sleduje se hlavně, zda uchazeč splňuje kvalifikační a odborné požadavky místa. Kritéria se stanoví předem a musí odpovídat § 16 zákoníku práce.\nPředvýběr nestojí na začátku získávání. Získávání začíná identifikací potřeby pracovníka a analýzou pracovního místa a nábor končí předložením žádostí o zaměstnání.\nVýsledkem předvýběru jsou nejčastěji tři skupiny: uchazeči splňující kritéria, kandidáti na hranici přijatelnosti a nevhodní uchazeči. Po předvýběru následují vlastní metody výběru, například pohovor, testy nebo assessment centre.\nRozpor: Podle testu je pravdivé i tvrzení, že předvýběr dělí uchazeče do dvou skupin, na vhodné a nevhodné. Podle učebnice jsou výsledkem nejčastěji tři skupiny (Urbancová, Depoo 2023, s. 50). Lektorka na přednášce 22. 11. 2026 tvrzení o dvou skupinách uznala, na přímý dotaz na skupiny ale uvedla tři: velmi vhodní, vhodní a nevhodní."
     },
     {
       "q": "Management lidských zdrojů Je moderní koncepce práce s lidmi, která zdůrazňuje:",

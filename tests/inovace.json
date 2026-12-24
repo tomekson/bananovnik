@@ -27,8 +27,13 @@
       "correct": [
         0
       ],
-      "info": "Pojem: Tradiční firemní společenská odpovědnost (CSR 1.0) chápe dobročinnost a odpovědné chování jako aktivitu vedle hlavního byznysu.\nProč: Firma nejdřív vydělá zisk a pak z něj část věnuje na sociální účely. Tvorba ekonomické a sociální hodnoty jsou dvě oddělené činnosti. CSR je oddělená od maximalizace zisku, bývá nárazová a omezená rozpočtem a obrazem firmy na veřejnosti.\nChyták: Propojení ekonomické a sociální hodnoty je naopak znak sdílené hodnoty (Porter a Kramer), která na tradiční CSR kriticky navazuje. Podmiňování jedné hodnoty druhou také popisuje novější přístupy, ne tradiční CSR.",
+      "info": "Pojem: Tradiční firemní společenská odpovědnost (CSR 1.0) chápe dobročinnost a odpovědné chování jako aktivitu vedle hlavního byznysu.\nProč: Hlavní byznys vytváří ekonomickou hodnotu a společensky odpovědné aktivity běží mimo něj, jako dobrovolný závazek vůči společnosti. Tvorba ekonomické a sociální hodnoty jsou dvě oddělené činnosti. CSR je oddělená od maximalizace zisku, bývá nárazová a omezená rozpočtem a obrazem firmy na veřejnosti.\nChyták: Propojení ekonomické a sociální hodnoty je naopak znak sdílené hodnoty (Porter a Kramer), která na tradiční CSR kriticky navazuje. Podmiňování jedné hodnoty druhou také popisuje novější přístupy, ne tradiční CSR.",
       "read": [
+        {
+          "src": "kaderabkova",
+          "ref": "úvod kap. 1",
+          "pages": "13"
+        },
         {
           "src": "kaderabkova",
           "ref": "kap. 1.2.2 Firemní společenská odpovědnost",
@@ -37,7 +42,12 @@
         {
           "src": "kaderabkova",
           "ref": "kap. 1.1 Tradiční a nový model role businessu",
-          "pages": "14–15"
+          "pages": "14-15"
+        },
+        {
+          "src": "kaderabkova",
+          "ref": "kap. 2.2 Sdílená hodnota (Tabulka 2.2)",
+          "pages": "29"
         }
       ]
     },
@@ -62,12 +72,12 @@
         {
           "src": "slidy",
           "ref": "8 mýtů o inovacích",
-          "pages": "29–37"
+          "pages": "74-82"
         },
         {
           "src": "slidy",
           "ref": "Inovace jako tvůrce hodnoty",
-          "pages": "38–54"
+          "pages": "83-99"
         }
       ]
     },
@@ -114,7 +124,7 @@
         {
           "src": "kaderabkova",
           "ref": "kap. 6.3 Sociální inovace",
-          "pages": "80"
+          "pages": "79-80"
         },
         {
           "src": "kaderabkova",
@@ -128,7 +138,7 @@
         {
           "src": "slidy",
           "ref": "Klasifikace inovací (slide Sociální inovace)",
-          "pages": "90–118"
+          "pages": "152"
         }
       ]
     },
@@ -165,7 +175,14 @@
       "correct": [
         4
       ],
-      "info": "Pojem: Start-up je nová firma, která teprve hledá opakovatelný a ziskový byznys model. Často postupuje podle metody Lean Startup.\nProč: Ve fázi start-upu firma testuje hypotézy na zákaznících v cyklu Stavět - Měřit - Učit se. Když zpětná vazba ukáže, že produkt nefunguje, firma změní směr (pivot). Učení experimentem je proto typické právě pro start-up.\nChyták: Ve fázi růstu už má firma ověřený model a hlavně ho škáluje. Ve zralosti a poklesu firma spíš optimalizuje a brání pozici, než aby experimentovala se základním směrem."
+      "info": "Pojem: Start-up je nová firma, která teprve hledá opakovatelný a ziskový byznys model. Často postupuje podle metody Lean Startup.\nProč: Ve fázi start-upu firma testuje hypotézy na zákaznících v cyklu Stavět - Měřit - Učit se. Když zpětná vazba ukáže, že produkt nefunguje, firma změní směr (pivot). Učení experimentem je proto typické právě pro start-up.\nChyták: Ve fázi růstu už má firma ověřený model a hlavně ho škáluje. Ve zralosti a poklesu firma spíš optimalizuje a brání pozici, než aby experimentovala se základním směrem.",
+      "read": [
+        {
+          "src": "kotulic",
+          "ref": "kap. 2.4.3.3 Metoda Lean Startup",
+          "pages": "42-43"
+        }
+      ]
     },
     {
       "q": "Mezi výhody skupinové tvořivosti nepatří:",
@@ -187,11 +204,13 @@
           "pages": "36"
         },
         {
-          "src": "video",
-          "ref": "kap. 8, část 2: Brainstorming"
+          "src": "kaderabkova",
+          "ref": "kap. 4.2.2 Principy radikálního managementu (princip 2)",
+          "pages": "56"
         },
         {
-          "note": "Přesně tohle ve zdrojích není, jen související výklad."
+          "src": "video",
+          "ref": "kap. 8, část 2: Brainstorming"
         }
       ]
     },
@@ -210,7 +229,17 @@
       "info": "Pojem: SUN je zkratka pro prostředí, které tvořivost podporuje: Suspend judgement (odložit hodnocení), Understand (pochopit) a Nurture (podporovat a rozvíjet nápad).\nProč: Nový nápad je zpočátku křehký a nedotažený. Když ho skupina hned nekritizuje, ale snaží se ho pochopit a podpořit, nápad má šanci vyrůst. Podpora a pochopení jsou proto jádrem prostředí SUN.\nChyták: Rychlá reakce a rychlé závěry znějí jako efektivita. Ve skutečnosti vedou k předčasnému hodnocení a nápady zabíjejí. Negativismus a vyloučení možných cest jsou typické znaky prostředí, které tvořivost dusí.",
       "read": [
         {
-          "note": "V materiálech předmětu není. Teorie výše vychází z obecné odborné literatury o inovacích, ne z učebnice ani slidů."
+          "src": "slidy",
+          "ref": "Atmosféra bezpečí",
+          "pages": "223"
+        },
+        {
+          "src": "slidy",
+          "ref": "IDEO - Brainstorming",
+          "pages": "392"
+        },
+        {
+          "note": "Přesně tohle ve zdrojích není, jen související výklad."
         }
       ]
     },
@@ -226,7 +255,19 @@
       "correct": [
         4
       ],
-      "info": "Pojem: Frugální (skromná) inovace je levné a jednoduché řešení vyvinuté v prostředí s omezenými zdroji. Zachovává jen základní funkci produktu.\nProč: Frugální inovace mají nízkonákladový vývoj a nevyžadují drahý výzkum a vývoj. Cílí hlavně na zákazníky ve středu a základně příjmové pyramidy. Obvykle zjednodušují a zlevňují existující řešení, nejde o zásadní technologické průlomy. Proto právě toto tvrzení neplatí.\nChyták: Tvrzení o inkrementálním zlepšení může působit jako chyba. Frugální inovace ale skutečně spíš upravují známé technologie, než aby vytvářely nové."
+      "info": "Pojem: Frugální (skromná) inovace je levné a jednoduché řešení vyvinuté v prostředí s omezenými zdroji. Zachovává jen základní funkci produktu.\nProč: Frugální inovace mají nízkonákladový vývoj a nevyžadují drahý výzkum a vývoj. Cílí hlavně na zákazníky ve středu a základně příjmové pyramidy. Obvykle zjednodušují a zlevňují existující řešení, nejde o zásadní technologické průlomy. Proto právě toto tvrzení neplatí.\nChyták: Tvrzení o inkrementálním zlepšení může působit jako chyba. Frugální inovace ale skutečně spíš upravují známé technologie, než aby vytvářely nové.",
+      "read": [
+        {
+          "src": "kotulic",
+          "ref": "kap. 2.6 Typy inovací (Frugální inovace)",
+          "pages": "47"
+        },
+        {
+          "src": "kaderabkova",
+          "ref": "kap. 5.3 Inkluzivní inovace",
+          "pages": "70"
+        }
+      ]
     },
     {
       "q": "Čtyři faktory mají zásadní vliv na schopnost firmy vyvinout a vytvořit hodnotu díky inovaci. Který z uvedených faktorů mezi ně nepatří?",
@@ -242,6 +283,11 @@
       ],
       "info": "Pojem: Schopnost firmy vytvořit hodnotu z inovace v globálním prostředí podle Tidda a Bessanta ovlivňují vnější podmínky, ve kterých firma působí, a její zapojení do mezinárodních sítí.\nProč: Mezi faktory patří národní inovační systém, pozice firmy v mezinárodním hodnotovém řetězci a schopnost využít vnější zdroje inovací, hlavně mezinárodní sítě. Investice do základní vědy mezi ně nepatří. Firmy většinou nedělají základní výzkum, ale využívají jeho výsledky z univerzit a veřejných institucí.\nChyták: Vládní dotace mohou působit jako okrajový vliv. Patří ale k podmínkám domácího prostředí, které firmě otevírají nebo zavírají inovační příležitosti.",
       "read": [
+        {
+          "src": "kotulic",
+          "ref": "kap. 4.5.1 Typologie inovačních strategií podle Freemana",
+          "pages": "94"
+        },
         {
           "src": "kotulic",
           "ref": "kap. 6.4 Globalizace inovací (Globální hodnotové řetězce)",
@@ -278,7 +324,12 @@
         {
           "src": "slidy",
           "ref": "Zdroje inovací",
-          "pages": "80–89"
+          "pages": "125-132"
+        },
+        {
+          "src": "slidy",
+          "ref": "Produktové inovace (přístup konkurentů k technologii)",
+          "pages": "147"
         },
         {
           "note": "Přesně tohle ve zdrojích není, jen související výklad."
@@ -346,8 +397,18 @@
       "read": [
         {
           "src": "kotulic",
+          "ref": "Glosář (Národní inovační systém)",
+          "pages": "169"
+        },
+        {
+          "src": "kotulic",
           "ref": "kap. 4.5.1 Typologie inovačních strategií podle Freemana",
           "pages": "94"
+        },
+        {
+          "src": "slidy",
+          "ref": "Inovace jako systém",
+          "pages": "100-106"
         }
       ]
     },
@@ -388,6 +449,11 @@
           "src": "kotulic",
           "ref": "kap. 2.8 Řády inovací",
           "pages": "50"
+        },
+        {
+          "src": "slidy",
+          "ref": "Radikální a inkrementální inovace",
+          "pages": "154-157"
         }
       ]
     },
@@ -422,7 +488,14 @@
       "correct": [
         3
       ],
-      "info": "Pojem: Průlomový kapitalismus (Breakthrough capitalism, Plán B) formulovali John Elkington a Jochen Zeitz. Je to vize byznysu založeného na trojí odpovědnosti - ekonomické, sociální a environmentální.\nProč: Mezi principy patří blahobyt stakeholderů, dlouhodobý horizont, pravdivé účetnictví, nové business struktury, plná transparentnost a udržitelná příroda. Firma má sloužit všem zúčastněným stranám, ne jen vlastníkům.\nChyták: Možnosti jsou postavené jako opaky skutečných principů. Místo pravdivého účetnictví \"kreativní\", místo dlouhodobého horizontu krátkodobý, místo nových struktur osvědčené, místo stakeholderů vlastníci."
+      "info": "Pojem: Průlomový kapitalismus (Breakthrough capitalism, Plán B) formulovali John Elkington a Jochen Zeitz. Je to vize byznysu založeného na trojí odpovědnosti - ekonomické, sociální a environmentální.\nProč: Mezi principy patří blahobyt stakeholderů, dlouhodobý horizont, pravdivé účetnictví, nové business struktury, plná transparentnost a udržitelná příroda. Firma má sloužit všem zúčastněným stranám, ne jen vlastníkům.\nChyták: Možnosti jsou postavené jako opaky skutečných principů. Místo pravdivého účetnictví \"kreativní\", místo dlouhodobého horizontu krátkodobý, místo nových struktur osvědčené, místo stakeholderů vlastníci.",
+      "read": [
+        {
+          "src": "kaderabkova",
+          "ref": "kap. 3.3.2 Průlomový kapitalismus",
+          "pages": "42-43"
+        }
+      ]
     },
     {
       "q": "Které z následujících pobídek nepatří mezi významné vlivy národního inovačního systému na firemní inovační aktivity?",
@@ -436,12 +509,17 @@
       "correct": [
         2
       ],
-      "info": "Pojem: Národní inovační systém ovlivňuje firemní inovace přes pobídky, které vytváří domácí prostředí.\nProč: Významné pobídky jsou ty, které mění náklady a příležitosti firmy v dané zemi - daňové úlevy na výzkum a vývoj, ceny lokálních výrobních vstupů, lokální investiční aktivity a lokální přírodní zdroje. Patentová ochrana mezi tyto pobídky v testu nepatří. Chrání výsledek inovace, ale samotnou inovační aktivitu přímo nepodněcuje.\nChyták: Patentová ochrana působí jako typický nástroj inovační politiky, proto je lákavá. Daňové úlevy jsou naopak zjevná pobídka a patří mezi významné vlivy.",
+      "info": "Pojem: Národní inovační systém ovlivňuje firemní inovace přes pobídky, které vytváří domácí prostředí.\nProč: Významné pobídky jsou ty, které mění náklady a příležitosti firmy v dané zemi - daňové úlevy na výzkum a vývoj, ceny lokálních výrobních vstupů, lokální investiční aktivity a lokální přírodní zdroje. Patentová ochrana mezi tyto pobídky v testu nepatří. Chrání až výsledek inovace a nemění náklady ani zdroje, které má firma v dané zemi k dispozici.\nChyták: Patentová ochrana působí jako typický nástroj inovační politiky, proto je lákavá. Daňové úlevy jsou naopak zjevná pobídka a patří mezi významné vlivy.\nRozpor: Podle testu patentová ochrana mezi významné pobídky nepatří. Podle učebnice (Kotulič 2025, s. 152) ale patenty motivují k výzkumu a vývoji, protože dávají výhradní právo vynález ekonomicky využít.",
       "read": [
         {
           "src": "slidy",
           "ref": "Financování inovací (daňové úlevy na VaV)",
-          "pages": "183–225"
+          "pages": "264-267"
+        },
+        {
+          "src": "kotulic",
+          "ref": "kap. 7.4.1 Patenty na vynálezy",
+          "pages": "152"
         },
         {
           "note": "Přesně tohle ve zdrojích není, jen související výklad."
@@ -479,7 +557,19 @@
       "correct": [
         1
       ],
-      "info": "Pojem: Minimálně životaschopný produkt (MVP) je nejjednodušší verze produktu s nejnutnějšími funkcemi. Slouží k co nejrychlejšímu získání zpětné vazby od zákazníků.\nProč: MVP vzniká proto, aby firma ověřila hypotézu, zda zákazníci produkt opravdu chtějí. Ověřování nápadu v praxi odpovídá fázi validace (potvrzení), kdy se z nápadu stává otestované řešení. V metodě Lean Startup jde o krok Stavět - Měřit - Učit se.\nChyták: Fáze osvícení je okamžik, kdy nápad vznikne. Ten se teprve potom ověřuje. Brainstorming a šest klobouků jsou techniky pro generování a hodnocení nápadů, ne pro testování na trhu."
+      "info": "Pojem: Minimálně životaschopný produkt (MVP) je nejjednodušší verze produktu s nejnutnějšími funkcemi. Slouží k co nejrychlejšímu získání zpětné vazby od zákazníků.\nProč: MVP vzniká proto, aby firma ověřila hypotézu, zda zákazníci produkt opravdu chtějí. Ověřování nápadu v praxi odpovídá fázi validace (potvrzení), kdy se z nápadu stává otestované řešení. V metodě Lean Startup jde o krok Stavět - Měřit - Učit se.\nChyták: Fáze osvícení je okamžik, kdy nápad vznikne. Ten se teprve potom ověřuje. Brainstorming a šest klobouků jsou techniky pro generování a hodnocení nápadů, ne pro testování na trhu.",
+      "read": [
+        {
+          "src": "kotulic",
+          "ref": "kap. 2.4.3.3 Metoda Lean Startup",
+          "pages": "43"
+        },
+        {
+          "src": "kotulic",
+          "ref": "kap. 5.3.1 Fáze vývoje obchodního modelu (Testování a validace)",
+          "pages": "114"
+        }
+      ]
     },
     {
       "q": "Co není součástí tvořivého procesu?",
@@ -641,6 +731,11 @@
           "src": "kotulic",
           "ref": "kap. 2.8 Řády inovací",
           "pages": "50"
+        },
+        {
+          "src": "slidy",
+          "ref": "8 mýtů o inovacích",
+          "pages": "74-82"
         }
       ]
     },
@@ -728,7 +823,7 @@
       "read": [
         {
           "src": "kotulic",
-          "ref": "kap. 2.7 Typy inovací ve sledování inovačních aktivit",
+          "ref": "kap. 2.7 Typy inovací ve sledování inovačních aktivit (Inovace vnitřních procesů)",
           "pages": "49"
         },
         {
@@ -737,7 +832,9 @@
           "pages": "45"
         },
         {
-          "note": "Přesně tohle ve zdrojích není, jen související výklad."
+          "src": "slidy",
+          "ref": "Procesní inovace",
+          "pages": "148"
         }
       ]
     },
@@ -758,7 +855,7 @@
         {
           "src": "kotulic",
           "ref": "kap. 2.3 Kreativita",
-          "pages": "34"
+          "pages": "34-35"
         },
         {
           "src": "kotulic",
@@ -768,9 +865,6 @@
         {
           "src": "video",
           "ref": "kap. 6, část 5: Nástroje inovační kultury"
-        },
-        {
-          "note": "Přesně tohle ve zdrojích není, jen související výklad."
         }
       ]
     },
@@ -786,7 +880,7 @@
       "correct": [
         1
       ],
-      "info": "Pojem: Sdílená hodnota (corporate shared value) je koncept Michaela Portera a Marka Kramera. Jsou to politiky a postupy, které zvyšují konkurenceschopnost firmy a zároveň zlepšují ekonomické a sociální podmínky komunit.\nProč: Firma vytváří ekonomickou hodnotu takovým způsobem, že tím zároveň vytváří hodnotu pro společnost, protože řeší její potřeby a problémy. Výchozím bodem je ekonomický úspěch a konkurenceschopnost firmy.\nChyták: Obrácené pořadí, tedy sociální a tím i ekonomická hodnota, je lákavé, protože firma ekonomickou hodnotu často získává právě řešením sociálních problémů. Cílem ale zůstává konkurenceschopnost firmy. Podřízení jedné hodnoty druhé ani solidarita při rozdělování koncept nevystihují.",
+      "info": "Pojem: Sdílená hodnota (corporate shared value) je koncept Michaela Portera a Marka Kramera. Jsou to politiky a postupy, které zvyšují konkurenceschopnost firmy a zároveň zlepšují ekonomické a sociální podmínky komunit.\nProč: Firma vytváří ekonomickou hodnotu takovým způsobem, že tím zároveň vytváří hodnotu pro společnost, protože řeší její potřeby a problémy. Výchozím bodem je ekonomický úspěch a konkurenceschopnost firmy.\nChyták: Obrácené pořadí, tedy sociální a tím i ekonomická hodnota, je lákavé, protože firma ekonomickou hodnotu často získává právě řešením sociálních problémů. Cílem ale zůstává konkurenceschopnost firmy. Podřízení jedné hodnoty druhé ani solidarita při rozdělování koncept nevystihují.\nRozpor: Podle testu jde o vytvoření ekonomické a tím i sociální hodnoty. Podle učebnice (Kadeřábková 2021) platí na s. 28 totéž, ale s. 29 popisuje i opačný směr, tedy tvorbu ekonomické hodnoty prostřednictvím tvorby sociální hodnoty.",
       "read": [
         {
           "src": "kaderabkova",
@@ -833,7 +927,12 @@
         {
           "src": "kotulic",
           "ref": "kap. 6.4 Globalizace inovací",
-          "pages": "136–137"
+          "pages": "136-137"
+        },
+        {
+          "src": "kotulic",
+          "ref": "kap. 2.6 Typy inovací (Reverzní a frugální inovace)",
+          "pages": "47"
         },
         {
           "note": "Přesně tohle ve zdrojích není, jen související výklad."
@@ -926,6 +1025,16 @@
         {
           "src": "video",
           "ref": "kap. 1, část 3: Definice inovace"
+        },
+        {
+          "src": "kotulic",
+          "ref": "kap. 2.6 Typy inovací",
+          "pages": "45"
+        },
+        {
+          "src": "slidy",
+          "ref": "Problém definice inovace",
+          "pages": "137"
         }
       ]
     },
@@ -942,7 +1051,7 @@
         1,
         3
       ],
-      "info": "Pojem: Produktová inovace mění to, co firma nabízí zákazníkovi. Procesní inovace mění způsob, jakým produkt vyrábí nebo doručuje.\nProč: Snížení energetické spotřeby ve výrobě aut a počítačově řízené výrobní operace mění výrobu, ne samotné auto nebo výrobek. Zákazník dostane stejný produkt, jen vyrobený jinak. Obě změny jsou proto procesní inovace, ne produktové.\nChyták: Nová verze iPodu, nová zubní pasta i nový design auta jsou produktové inovace, i když jde o malé změny. Inkrementální úprava produktu je pořád inovace produktu.",
+      "info": "Pojem: Produktová inovace mění to, co firma nabízí zákazníkovi. Procesní inovace mění způsob, jakým produkt vyrábí nebo doručuje.\nProč: Snížení energetické spotřeby ve výrobě aut a počítačově řízené výrobní operace mění výrobu, ne samotné auto nebo výrobek. Zákazník dostane stejný produkt, jen vyrobený jinak. Obě změny jsou proto procesní inovace, ne produktové.\nChyták: Nová verze iPodu, nová zubní pasta i nový design auta jsou produktové inovace, i když jde o malé změny. Inkrementální úprava produktu je pořád inovace produktu.\nRozpor: Podle testu je nový design auta produktová inovace. Podle učebnice (Kotulič 2025) patří design na s. 45 také k produktovým inovacím, ale na s. 49 je změna designu a obalu marketingová inovace.",
       "read": [
         {
           "src": "kotulic",
@@ -1093,8 +1202,13 @@
         },
         {
           "src": "slidy",
-          "ref": "8 mýtů o inovacích",
-          "pages": "36"
+          "ref": "8 mýtů o inovacích (mýtus 7)",
+          "pages": "81"
+        },
+        {
+          "src": "slidy",
+          "ref": "Konkurenční inovační výhoda",
+          "pages": "94-95"
         },
         {
           "note": "Přesně tohle ve zdrojích není, jen související výklad."
@@ -1135,7 +1249,17 @@
       "info": "Pojem: Přejímání zahraničních inovací je učení se od konkurence a zahraničních firem. Cesty se liší náročností a potřebnými schopnostmi.\nProč: Nejsnazší je získat informace o inovacích konkurence. Stačí sledovat trh, veletrhy, obchodní kontakty a produkty konkurence. Nevyžaduje to vlastní technické kapacity ani velké investice.\nChyták: Obrácený inženýring, napodobení a replikace inovací vyžadují technické dovednosti a výrobní kapacity, proto jsou náročnější. Využití znalostí z veřejných zdrojů (publikace, patenty) zní snadno, ale vyžaduje odbornou schopnost znalosti pochopit a převést do praxe.",
       "read": [
         {
-          "note": "V materiálech předmětu není. Teorie výše vychází z obecné odborné literatury o inovacích, ne z učebnice ani slidů."
+          "src": "kotulic",
+          "ref": "kap. 2.5 Zdroje inovací (Konkurence)",
+          "pages": "44"
+        },
+        {
+          "src": "slidy",
+          "ref": "Produktové inovace (přístup konkurentů k technologii)",
+          "pages": "147"
+        },
+        {
+          "note": "Přesně tohle ve zdrojích není, jen související výklad."
         }
       ]
     },
@@ -1204,6 +1328,11 @@
           "src": "kotulic",
           "ref": "kap. 6.4 Globalizace inovací",
           "pages": "135"
+        },
+        {
+          "src": "kotulic",
+          "ref": "kap. 4.5.3 Strategie uzavřených a otevřených inovací",
+          "pages": "96"
         },
         {
           "note": "Přesně tohle ve zdrojích není, jen související výklad."
@@ -1283,7 +1412,7 @@
         {
           "src": "slidy",
           "ref": "Klasifikace inovací",
-          "pages": "90–118"
+          "pages": "135-163"
         }
       ]
     },
@@ -1309,7 +1438,7 @@
         {
           "src": "slidy",
           "ref": "Inovační metody - intuitivní postupy",
-          "pages": "276–307"
+          "pages": "321-349"
         }
       ]
     },
@@ -1337,7 +1466,7 @@
         {
           "src": "slidy",
           "ref": "Inovační kultura",
-          "pages": "163–182"
+          "pages": "208-227"
         }
       ]
     },
@@ -1448,7 +1577,7 @@
         {
           "src": "slidy",
           "ref": "Inovace jako systém",
-          "pages": "55–79"
+          "pages": "100-124"
         }
       ]
     },
@@ -1500,7 +1629,8 @@
       "duration": "18:03",
       "html": "media/inovace/inovace-sada-1.htm",
       "pdf": "media/inovace/inovace-sada-1.pdf",
-      "worksheet": "media/inovace/inovace-sada-1-pracovni-list.pdf"
+      "worksheet": "media/inovace/inovace-sada-1-pracovni-list.pdf",
+      "audioNote": "U otázky 14 audio osm vnitřních zdrojů hlavně vyjmenuje, zadání ale chce aspoň čtyři popsat, popis se uč z PDF. U otázky 5 nejsou čtyři příklady všechny: Kadeřábková přidává nízkonákladové aerolinky, osobní počítače a digitální fotoaparáty."
     },
     {
       "name": "Inovační proces, metody a ochrana výsledků",
@@ -1509,7 +1639,8 @@
       "duration": "14:19",
       "html": "media/inovace/inovace-sada-2.htm",
       "pdf": "media/inovace/inovace-sada-2.pdf",
-      "worksheet": "media/inovace/inovace-sada-2-pracovni-list.pdf"
+      "worksheet": "media/inovace/inovace-sada-2-pracovni-list.pdf",
+      "audioNote": "Definice optimalizace ve skriptech je: systémové zlepšování procesů v organizaci za předem stanovených kritérií (str. 169). Dvanáct měsíců není délka mezinárodní ochrany, ale lhůta, ve které můžeš stejnou přihlášku podat v dalších zemích. Délky ochrany u vzorů a známek audio neříká, uč se je z PDF."
     },
     {
       "name": "Spolupráce sektorů a role businessu ve společnosti",

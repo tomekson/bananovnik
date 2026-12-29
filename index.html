@@ -380,7 +380,7 @@ body.has-splash #screen-dashboard { opacity: 0; animation: none; }
    se na iOS po otevření Teorie odlepily od okraje a odjely s obsahem. */
 #screen-quiz.active,
 #screen-study.active,
-#screen-survey.active { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+#screen-survey.active { position: fixed; inset: 0; min-height: 0; overflow: hidden; overflow: clip; }
 .quiz-hdr {
   flex: none; padding: 13px 18px 12px; position: relative;
   background: var(--card); z-index: 10; border-bottom: 1px solid var(--line);
@@ -626,12 +626,13 @@ body.has-splash #screen-dashboard { opacity: 0; animation: none; }
   background: linear-gradient(to bottom, transparent, var(--bg));
 }
 .scroll-hint {
-  position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 4px;
-  text-align: center; font-size: 11px; font-weight: 600; color: var(--dim);
-  pointer-events: none; z-index: 1;
-  opacity: 0; transition: opacity .3s ease;
+  position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%);
+  padding: 14px 24px 6px; border: 0; background: none; cursor: pointer; white-space: nowrap;
+  font: inherit; font-size: 11px; font-weight: 600; color: var(--dim);
+  z-index: 1; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  -webkit-appearance: none; appearance: none;
 }
-.scroll-hint.visible { opacity: 1; }
+.scroll-hint.visible { opacity: 1; visibility: visible; }
 /* Plovoucí kotva zpět na otázku, když je otevřená Teorie a otázka odjela nahoru */
 .q-top-btn {
   position: absolute; right: max(18px, calc(50% - 302px)); bottom: calc(100% + 10px); z-index: 2;
@@ -1607,7 +1608,7 @@ html:not([data-theme=dark]) .theme-toggle .ic-sun { display: none; }
   </div>
 
   <div class="quiz-ftr">
-    <div class="scroll-hint" id="scroll-hint">▼ zobrazit více ▼</div>
+    <button type="button" class="scroll-hint" id="scroll-hint" onclick="scrollMore()">▼ zobrazit více ▼</button>
     <button class="q-top-btn" onclick="scrollToQuestion()" aria-label="Zpět na otázku" title="Zpět na otázku">↑ Otázka</button>
     <div class="quiz-ftr-inner">
       <div class="fb" id="fb">
@@ -3070,6 +3071,12 @@ function scrollToQuestion() {
   sc.addEventListener('scrollend', close);
   setTimeout(close, 1000);
   sc.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Klepnutí na „zobrazit více“: posun o většinu viditelné výšky
+function scrollMore() {
+  const sc = qScroller();
+  if (sc) sc.scrollBy({ top: sc.clientHeight * 0.75, behavior: 'smooth' });
 }
 
 var _scrollHintTimer = null;
@@ -4940,7 +4947,7 @@ function toggleTheme() {
 }
 applyTheme(document.documentElement.dataset.theme || 'light');
 
-const APP_VERSION = '11.27';
+const APP_VERSION = '11.28';
 document.querySelectorAll('#app-version').forEach(el => el.textContent = APP_VERSION);
 loadRegistry();
 

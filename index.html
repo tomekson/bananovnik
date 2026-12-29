@@ -376,8 +376,13 @@ body.has-splash #screen-dashboard { opacity: 0; animation: none; }
 
 /* ── QUIZ ────────────────────────────────────────── */
 #screen-quiz { background: var(--bg); }
+/* Hlavička a patička stojí v toku, roluje jen .quiz-body. Fixní patička a sticky hlavička
+   se na iOS po otevření Teorie odlepily od okraje a odjely s obsahem. */
+#screen-quiz.active,
+#screen-study.active,
+#screen-survey.active { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
 .quiz-hdr {
-  padding: 13px 18px 12px; position: sticky; top: 0;
+  flex: none; padding: 13px 18px 12px; position: relative;
   background: var(--card); z-index: 10; border-bottom: 1px solid var(--line);
   box-shadow: 0 1px 4px rgba(0,0,0,.04);
 }
@@ -412,7 +417,10 @@ body.has-splash #screen-dashboard { opacity: 0; animation: none; }
 .btn-nav { width: 28px; height: 28px; font-size: 18px; font-weight: 700; border-radius: 7px; border-color: var(--yellow); background: var(--yellow-bg); }
 .btn-nav:disabled { opacity: .25; cursor: default; }
 
-.quiz-body { padding: 20px 18px; padding-bottom: 140px; flex: 1; max-width: 640px; margin: 0 auto; width: 100%; }
+.quiz-body {
+  flex: 1; min-height: 0; width: 100%; overflow: hidden auto; overscroll-behavior: contain; outline: none;
+  padding: 20px max(18px, calc(50% - 302px)) 56px;
+}
 .q-num {
   font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase;
   color: var(--primary); margin-bottom: 10px;
@@ -606,7 +614,7 @@ body.has-splash #screen-dashboard { opacity: 0; animation: none; }
 .fb-pts  { font-size: 20px; font-weight: 700; font-family: 'SF Mono',monospace; }
 
 .quiz-ftr {
-  position: fixed; bottom: 0; left: 0; right: 0;
+  flex: none; position: relative;
   padding: 11px 18px max(28px, env(safe-area-inset-bottom));
   background: var(--card); border-top: 1px solid var(--line);
   box-shadow: 0 -1px 6px rgba(0,0,0,.04); display: flex; gap: 9px;
@@ -1588,7 +1596,7 @@ html:not([data-theme=dark]) .theme-toggle .ic-sun { display: none; }
     </div>
   </div>
 
-  <div class="quiz-body">
+  <div class="quiz-body" tabindex="-1">
     <div class="q-num"  id="q-num"></div>
     <div class="q-text" id="q-text"></div>
     <div class="q-img"  id="q-img"></div>
@@ -1640,7 +1648,7 @@ html:not([data-theme=dark]) .theme-toggle .ic-sun { display: none; }
     </div>
   </div>
 
-  <div class="quiz-body">
+  <div class="quiz-body" tabindex="-1">
     <div class="q-num"  id="study-q-num"></div>
     <div class="q-text" id="study-q-text"></div>
     <div class="q-img"  id="study-q-img"></div>
@@ -1740,7 +1748,7 @@ html:not([data-theme=dark]) .theme-toggle .ic-sun { display: none; }
       <div class="pbar"><div class="pbar-fill" id="sv-pbar"></div></div>
     </div>
   </div>
-  <div class="quiz-body">
+  <div class="quiz-body" tabindex="-1">
     <div class="q-num" id="sv-num"></div>
     <div class="q-text" id="sv-prompt"></div>
     <div class="q-hint" id="sv-hint"></div>
@@ -2801,7 +2809,7 @@ function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   setFavicon(id);
-  window.scrollTo(0, 0);
+  scrollPageTop();
   updateDocTitle(id);
   if (typeof onScreenChange === 'function') onScreenChange(id);
 }
@@ -3015,17 +3023,20 @@ function renderQ() {
   document.getElementById('btn-prev').disabled = n === 0;
   document.getElementById('btn-next').disabled = n === tot - 1;
 
-  setTimeout(syncBodyPadding, 50);
   setTimeout(updateScrollHint, 50);
   setTimeout(updateScrollHint, 300);
   setTimeout(updateScrollHint, 600);
 }
 
-function syncBodyPadding() {
-  var ftr  = document.querySelector('.quiz-ftr');
-  var body = document.querySelector('.quiz-body');
-  if (!ftr || !body) return;
-  body.style.paddingBottom = (ftr.offsetHeight + 16) + 'px';
+// Otázka roluje uvnitř .quiz-body, ne celá stránka
+function qScroller() { return document.querySelector('.screen.active .quiz-body'); }
+function scrollPageTop() {
+  window.scrollTo(0,0);
+  const sc = qScroller();
+  if (!sc) return;
+  sc.scrollTop = 0;
+  // rolování klávesnicí potřebuje fokus v rolované oblasti
+  if (document.activeElement === document.body) sc.focus({ preventScroll: true });
 }
 
 // Kotva zpět na otázku: jen při otevřené Teorii, když text otázky zmizel pod hlavičkou
@@ -3043,21 +3054,22 @@ function updateQTopBtn() {
 // Návrat k otázce: nejdřív dojet nahoru, pak zavřít Teorii (scrollend, záloha časovačem)
 function scrollToQuestion() {
   const q = preInfoQ;
+  const sc = qScroller();
   let done = false;
   const close = () => {
     if (done) return;
     done = true;
-    window.removeEventListener('scrollend', close);
+    if (sc) sc.removeEventListener('scrollend', close);
     if (q && preInfoQ === q) {
       preInfoQ = null;
       if (document.getElementById('screen-study').classList.contains('active')) renderStudy(); else renderQ();
     }
     updateQTopBtn();
   };
-  if (window.scrollY <= 0) { close(); return; }
-  window.addEventListener('scrollend', close);
+  if (!sc || sc.scrollTop <= 0) { close(); return; }
+  sc.addEventListener('scrollend', close);
   setTimeout(close, 1000);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  sc.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 var _scrollHintTimer = null;
@@ -3088,7 +3100,7 @@ function retryQ() {
   const shuffled = derange(opts);
   q.opts = shuffled.map(o => o.t);
   q.correct = shuffled.reduce((acc, o, i) => { if (o.ci) acc.push(i); return acc; }, []);
-  window.scrollTo(0, 0);
+  scrollPageTop();
   renderQ();
 }
 
@@ -3146,14 +3158,14 @@ function goQ(dir) {
   const outCls = dir > 0 ? 'quiz-out-left'  : 'quiz-out-right';
   const inCls  = dir > 0 ? 'quiz-in-right'  : 'quiz-in-left';
   const ALL = ['quiz-out-left','quiz-out-right','quiz-in-right','quiz-in-left'];
-  if (!body) { S.cur = next; window.scrollTo(0, 0); renderQ(); return; }
+  if (!body) { S.cur = next; scrollPageTop(); renderQ(); return; }
   body.classList.remove(...ALL);
   void body.offsetWidth;
   body.classList.add(outCls);
   body.addEventListener('animationend', () => {
     body.classList.remove(outCls);
     S.cur = next;
-    window.scrollTo(0, 0);
+    scrollPageTop();
     renderQ();
     void body.offsetWidth;
     body.classList.add(inCls);
@@ -3175,9 +3187,9 @@ function toggleOpt(i) {
     var ftr = document.querySelector('.quiz-ftr');
     var ftrTop = ftr ? ftr.getBoundingClientRect().top : window.innerHeight;
     if (r.top < hdrBottom + 5) {
-      window.scrollBy({ top: r.top - hdrBottom - 15, behavior: 'smooth' });
+      qScroller()?.scrollBy({ top: r.top - hdrBottom - 15, behavior: 'smooth' });
     } else if (r.bottom > ftrTop - 10) {
-      window.scrollBy({ top: r.bottom - ftrTop + 20, behavior: 'smooth' });
+      qScroller()?.scrollBy({ top: r.bottom - ftrTop + 20, behavior: 'smooth' });
     }
   }, 50);
 }
@@ -3185,7 +3197,7 @@ function toggleOpt(i) {
 function mainBtn() {
   const n = S.cur;
   if (cfg.mode === 'exam' && cfg.fb === 'after') {
-    if (n < S.questions.length - 1) { S.cur++; window.scrollTo(0, 0); renderQ(); }
+    if (n < S.questions.length - 1) { S.cur++; scrollPageTop(); renderQ(); }
     else maybeShowResults();
     return;
   }
@@ -3208,12 +3220,12 @@ function mainBtn() {
       if (last) last.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 50);
   } else {
-    if (n < S.questions.length - 1) { S.cur++; window.scrollTo(0, 0); renderQ(); }
+    if (n < S.questions.length - 1) { S.cur++; scrollPageTop(); renderQ(); }
     else if (S.returnToStudy) {
       S = _savedStudyState;
       _savedStudyState = null;
       show('screen-study');
-      window.scrollTo(0, 0);
+      scrollPageTop();
       renderStudy();
     } else maybeShowResults();
   }
@@ -3235,7 +3247,7 @@ function maybeShowResults() {
     const btn = document.createElement('button');
     btn.className = 'unanswered-chip';
     btn.textContent = i + 1;
-    btn.onclick = () => { closeUnanswered(); S.cur = i; window.scrollTo(0, 0); renderQ(); };
+    btn.onclick = () => { closeUnanswered(); S.cur = i; scrollPageTop(); renderQ(); };
     container.appendChild(btn);
   });
   openDialog('overlay-unanswered');
@@ -3772,7 +3784,6 @@ function renderStudy() {
   document.getElementById('btn-study-prev').disabled = n === 0;
   document.getElementById('btn-study-next').disabled = n === tot - 1;
 
-  setTimeout(syncBodyPadding, 50);
 }
 
 function printStudy() {
@@ -3892,7 +3903,7 @@ function goStudy(dir) {
   if (next < 0) return;
   if (next >= S.questions.length) { closeStudy(); return; }
   S.cur = next;
-  window.scrollTo(0, 0);
+  scrollPageTop();
   renderStudy();
 }
 
@@ -3935,7 +3946,7 @@ function testStudyQ() {
     noHint:        true,
   };
   show('screen-quiz');
-  window.scrollTo(0, 0);
+  scrollPageTop();
   renderQ();
 }
 
@@ -3963,7 +3974,7 @@ document.querySelectorAll('dialog.dialog').forEach(d => {
 // Abort
 // ─────────────────────────────────────────────────────────────────
 function askAbort() {
-  if (S.returnToStudy) { S = _savedStudyState; _savedStudyState = null; show('screen-study'); window.scrollTo(0, 0); renderStudy(); return; }
+  if (S.returnToStudy) { S = _savedStudyState; _savedStudyState = null; show('screen-study'); scrollPageTop(); renderStudy(); return; }
   openDialog('overlay-abort');
 }
 function closeAbort() { closeDialog('overlay-abort'); }
@@ -4187,9 +4198,8 @@ function derange(a) {
   return b;
 }
 
-window.addEventListener('scroll', updateScrollHint);
-window.addEventListener('scroll', updateQTopBtn, { passive: true });
-window.addEventListener('resize', syncBodyPadding);
+window.addEventListener('scroll', updateScrollHint, true);
+window.addEventListener('scroll', updateQTopBtn, { passive: true, capture: true });
 
 // ─────────────────────────────────────────────────────────────────
 // Dotazník s rozdělováním bodů (format.type 'point-distribution', Belbin)
@@ -4330,7 +4340,7 @@ function goSurvey(dir) {
   SV.cur = next;
   saveSurveyState();
   renderSurvey();
-  window.scrollTo(0, 0);
+  scrollPageTop();
 }
 
 function surveyMain() {
@@ -4594,11 +4604,11 @@ function togglePreInfo(rerender) {
   updateQTopBtn();
   if (preInfoQ) {
     const el = document.querySelector(rerender === 'renderStudy' ? '#study-q-info .q-info-box' : '#q-info .q-info-box');
-    // začátek Teorie těsně pod sticky hlavičku (scrollIntoView nepočítá s hlavičkou ani fixní patičkou)
+    // začátek Teorie těsně pod hlavičku
     if (el) {
-      const hdr = el.closest('.screen')?.querySelector('.quiz-hdr');
-      const top = el.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - 12;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      const sc = el.closest('.quiz-body');
+      const top = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 12;
+      sc.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
   }
 }
@@ -4930,7 +4940,7 @@ function toggleTheme() {
 }
 applyTheme(document.documentElement.dataset.theme || 'light');
 
-const APP_VERSION = '11.26';
+const APP_VERSION = '11.27';
 document.querySelectorAll('#app-version').forEach(el => el.textContent = APP_VERSION);
 loadRegistry();
 
